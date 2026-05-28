@@ -1,30 +1,38 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:cubiplan/main.dart';
+import 'package:cubiplan/shared/models/cubiplan_models.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('project totals are calculated from estimation items', () {
+    final project = CubiProject()
+      ..projectName = 'Test'
+      ..customerName = 'Customer'
+      ..phoneNumber = ''
+      ..siteAddress = ''
+      ..projectType = 'Kitchen'
+      ..date = DateTime(2026)
+      ..notes = ''
+      ..createdAt = DateTime(2026)
+      ..updatedAt = DateTime(2026)
+      ..pricePerSqft = 1800
+      ..rooms = [
+        CubiRoom()
+          ..name = 'Kitchen'
+          ..roomType = 'Kitchen'
+          ..divisions = [
+            CubiDivision()
+              ..kind = 'Kitchen Plate Stand'
+              ..widthFeet = 2
+              ..heightFeet = 2
+              ..quantity = 3,
+            CubiDivision()
+              ..kind = 'Cupboard'
+              ..widthFeet = 5
+              ..heightFeet = 7.5,
+          ],
+      ];
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(project.totalArea, 49.5);
+    expect(project.finalAmount, 89100);
   });
 }
